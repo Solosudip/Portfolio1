@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudip Khadka | Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;background:#0a0a0a;color:#fff;scroll-behavior:smooth;overflow-x:hidden;}
+a{text-decoration:none;color:#ff1f4c;}
+
+/* NAVBAR */
+nav{
+  position:fixed;width:100%;top:0;left:0;background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;
+  padding:15px 50px;z-index:1000;
+}
+nav .logo{font-family:'Orbitron',sans-serif;font-size:26px;color:#ff1f4c;}
+nav ul{display:flex;gap:30px;}
+nav ul li{list-style:none;}
+nav ul li a{font-size:16px;transition:0.3s;}
+nav ul li a:hover{color:#00fff7;}
+
+/* HERO */
+.hero{
+  height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  background:url('https://images.unsplash.com/photo-1615825889495-85e71e9df3f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1400') center/cover no-repeat;
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);
+}
+.hero h1{position:relative;font-size:50px;color:#ff1f4c;text-shadow:0 0 20px #ff1f4c;animation:glow 1.5s ease-in-out infinite alternate;}
+.hero h2{position:relative;font-size:28px;color:#00fff7;margin-top:15px;animation:glow2 2s ease-in-out infinite alternate;}
+.hero p{position:relative;color:#fff;margin-top:20px;font-size:18px;max-width:700px;}
+
+/* GLOW ANIMATIONS */
+@keyframes glow{0%{text-shadow:0 0 10px #ff1f4c,0 0 20px #ff1f4c;}100%{text-shadow:0 0 30px #ff1f4c,0 0 50px #ff1f4c;}}
+@keyframes glow2{0%{text-shadow:0 0 10px #00fff7,0 0 20px #00fff7;}100%{text-shadow:0 0 30px #00fff7,0 0 50px #00fff7;}}
+
+/* SECTIONS */
+section{padding:100px 20px;opacity:0;transform:translateY(50px);transition:1s ease;}
+section.visible{opacity:1;transform:translateY(0);}
+h3{text-align:center;font-size:32px;color:#ff1f4c;margin-bottom:40px;}
+
+/* ABOUT */
+.about{background:#111;}
+.about-container{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:40px;}
+.about-text{max-width:600px;}
+.about-text p{font-size:18px;line-height:1.8;margin-bottom:15px;}
+.about-img img{width:250px;border-radius:15px;box-shadow:0 0 30px rgba(255,31,76,0.5);}
+
+/* SKILLS */
+.skills{background:#1a1a1a;}
+.skills-container{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;}
+.skill{background:#111;padding:25px;border-radius:15px;width:220px;text-align:center;
+box-shadow:0 10px 30px rgba(255,31,76,0.4);transition:0.3s;}
+.skill:hover{transform:scale(1.1);box-shadow:0 15px 40px rgba(0,255,247,0.6);}
+.skill h4{margin-bottom:15px;color:#00fff7;}
+.skill p{font-size:16px;}
+.progress-bar{width:100%;background:#222;border-radius:20px;overflow:hidden;height:20px;margin-top:10px;}
+.progress{height:20px;width:0;background:#ff1f4c;border-radius:20px;text-align:right;color:#fff;padding-right:5px;line-height:20px;font-size:14px;transition:1s;}
+
+/* PROJECTS */
+.projects{background:#111;}
+.project-card{background:#111;padding:30px;margin:20px;border-radius:20px;box-shadow:0 10px 30px rgba(255,31,76,0.4);
+transition:0.3s;cursor:pointer;}
+.project-card:hover{transform:scale(1.05);box-shadow:0 15px 40px rgba(0,255,247,0.6);}
+.project-card h4{color:#00fff7;margin-bottom:10px;}
+.project-card p{font-size:16px;line-height:1.6;}
+.graph-img{width:100%;border-radius:15px;margin-top:15px;}
+
+/* ACHIEVEMENTS */
+.achievements{background:#1a1a1a;text-align:center;}
+.achievement-item{background:#111;margin:15px;padding:20px;border-radius:15px;display:inline-block;
+min-width:200px;transition:0.3s;box-shadow:0 10px 25px rgba(255,31,76,0.4);}
+.achievement-item:hover{transform:scale(1.05);box-shadow:0 15px 40px rgba(0,255,247,0.6);}
+
+/* UNIVERSITIES */
+.universities{background:#111;text-align:center;}
+.universities p{font-size:18px;margin:10px;color:#fff;}
+
+/* SOCIAL LINKS */
+.social{text-align:center;margin-top:30px;}
+.social a{display:inline-block;margin:10px;font-size:26px;color:#ff1f4c;transition:0.3s;}
+.social a:hover{color:#00fff7;}
+
+/* FOOTER */
+footer{text-align:center;padding:50px;background:#0a0a0a;color:#aaa;font-size:14px;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero h1{font-size:36px;}
+.hero h2{font-size:22px;}
+.about-container{flex-direction:column;}
+.skill{width:90%;}
+.project-card{width:90%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">Sudip Khadka | Dr.sam</div>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#achievements">Achievements</a></li>
+<li><a href="#universities">Universities</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<h1 id="hero-title"></h1>
+<h2>Python Expert | ML | Active Trader</h2>
+<p>Class 12 Science Stream | GPA 3.74 | SAT 1410<br>
+Admin of WhatsApp study group (200+ students)</p>
+</section>
+
+<!-- About -->
+<section id="about" class="about">
+<h3>About Me</h3>
+<div class="about-container">
+<div class="about-text">
+<p>Nickname: Dr.sam (xeros)</p>
+<p>High School Club President, Top 1% student. Passionate about Python, Machine Learning, and trading.</p>
+<p>Currently working on:</p>
+<ul>
+<li>ML for Disaster Management</li>
+<li>ML for Cost Prediction</li>
+<li>Data Visualization using Matplotlib</li>
+<li>Active Trader (Earned 43k+)</li>
+</ul>
+</div>
+<div class="about-img">
+<img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400" alt="Sudip Khadka">
+</div>
+</div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="skills">
+<h3>Skills & Expertise</h3>
+<div class="skills-container">
+<div class="skill">
+<h4>Python</h4>
+<p>Advanced / Expert</p>
+<div class="progress-bar"><div class="progress" data-progress="95%">95%</div></div>
+</div>
+<div class="skill">
+<h4>Machine Learning</h4>
+<p>Implementing ML models</p>
+<div class="progress-bar"><div class="progress" data-progress="90%">90%</div></div>
+</div>
+<div class="skill">
+<h4>Data Visualization</h4>
+<p>Matplotlib / Charts</p>
+<div class="progress-bar"><div class="progress" data-progress="85%">85%</div></div>
+</div>
+<div class="skill">
+<h4>Trading</h4>
+<p>Stocks & IPOs</p>
+<div class="progress-bar"><div class="progress" data-progress="92%">92%</div></div>
+</div>
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="projects">
+<h3>Projects</h3>
+<div class="project-card">
+<h4>ML for Disaster Management</h4>
+<p>Machine learning to predict and respond to disasters efficiently.</p>
+<img class="graph-img" src="https://images.unsplash.com/photo-1612832021093-90b203a1c4a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Graph 1">
+</div>
+<div class="project-card">
+<h4>ML for Cost Prediction</h4>
+<p>Predicting costs using ML algorithms for better budgeting.</p>
+<img class="graph-img" src="https://images.unsplash.com/photo-1591696205602-0d6f2bde5f31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800" alt="Graph 2">
+</div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements" class="achievements">
+<h3>Achievements</h3>
+<div class="achievement-item">Top 1% student of class</div>
+<div class="achievement-item">High School Club President</div>
+<div class="achievement-item">WhatsApp Study Group Admin (200+ students)</div>
+<div class="achievement-item">Earned 43k+ trading stocks & IPO</div>
+</section>
+
+<!-- Universities -->
+<section id="universities" class="universities">
+<h3>Accepted Universities</h3>
+<p>Georgia State University</p>
+<p>University of Texas at Arlington</p>
+<p>University of Alabama</p>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="social">
+<h3>Connect With Me</h3>
+<a href="https://www.linkedin.com/in/sudip-khadka-035576332?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">LinkedIn</a>
+<a href="https://www.instagram.com/sudip_khadka369?igsh=MXZsMzU2aXBmemVjaw==" target="_blank">Instagram</a>
+<a href="https://chat.whatsapp.com/J7xQtQAFm9sHiCOF7vdLZw" target="_blank">WhatsApp Group</a>
+</section>
+
+<footer>© 2026 Sudip Khadka | Designed with ❤️</footer>
+
+<script>
+// Hero typing effect
+const heroText = "Sudip Khadka";
+let idx = 0;
+function typeHero() {
+    if(idx < heroText.length){
+        document.getElementById("hero-title").innerHTML += heroText[idx];
+        idx++;
+        setTimeout(typeHero, 150);
+    }
+}
+typeHero();
+
+// Scroll reveal
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+    const scrollY=window.scrollY+window.innerHeight;
+    sections.forEach(section=>{
+        if(scrollY>section.offsetTop+100){
+            section.classList.add("visible");
+        }
+    });
+});
+
+// Animate skill bars
+const progressBars=document.querySelectorAll('.progress');
+window.addEventListener('scroll',()=>{
+    progressBars.forEach(bar=>{
+        const barTop=bar.getBoundingClientRect().top;
+        if(barTop < window.innerHeight){
+            bar.style.width=bar.getAttribute('data-progress');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
